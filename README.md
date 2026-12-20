@@ -1,142 +1,109 @@
-# 🤖 DIO Agent
-
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
-
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
-
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+# 🤖 DIO Agent — Mentor de Cibersegurança (`vulnerability-analysis`)
 
 ---
 
-## ✨ Três palavras para começar
+## 1. Especialização do Agente e Motivação
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+Este fork adapta o **[DIO Agent](https://github.com/digitalinnovationone/dio-agent)** para atuar como um **mentor de AppSec e análise de vulnerabilidades**. Em vez de devolver comandos ou correções prontas de imediato, a especialização orienta o agente a:
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+1. **Coletar contexto primeiro** (ambiente, exposição, autenticação, dados sensíveis e controles existentes);
+2. **Explicar a falha e o risco em alto nível**, relacionando com o **MITRE ATT&CK** quando aplicável;
+3. **Padronizar a severidade** avaliando **Impacto**, **Probabilidade** e **Severidade**;
+4. **Conduzir correção e validação** em ambiente controlado.
 
----
-
-## 🚀 Comece em 3 passos
-
-### 1️⃣ Instale um harness
-
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
-
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
-
-### 2️⃣ Baixe o DIO Agent e abra no harness
-
-Baixe este repositório do jeito mais simples para você:
-
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
-
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
-
-### 3️⃣ Converse
-
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
+Como o agente aprende por arquivos em Markdown (sem retreinar o modelo), a especialização foi construída combinando *skill*, base de conhecimento, ajuste de *persona* e roteamento no `AGENTS.md`.
 
 ---
 
-## 🧩 As skills do agente
+## 2. Arquivos Criados e Alterados
 
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
-
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
-
----
-
-## 📝 Modelos de prompt
-
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
-```
-
-**🔓 Destravar desafio**
-
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
-
-**💡 Explicar conceito**
-
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
-
-**🧭 Caminho AI Builder**
-
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
+| Caminho | Tipo | Finalidade |
+| :--- | :--- | :--- |
+| `skills/vulnerability-analysis/SKILL.md` | Criado | Roteiro operacional da *skill* (com `name` e `description`, triagem, severidade e defesa) |
+| `skills/vulnerability-analysis/README.md` | Criado | Explicação da *skill* para leitura humana e referência cruzada |
+| `agent/knowledge/security-basics.md` | Criado | Base conceitual (vulnerabilidade, ameaça, risco, tríade CID e boas práticas) |
+| `agent/persona.md` | Alterado | Trecho de postura de mentor de AppSec (perguntar antes de sugerir comandos) |
+| `AGENTS.md` | Alterado | Linha na tabela de *skills* indicando quando acionar `vulnerability-analysis` |
+| `examples/app_vulnerable.py` | Criado | Exemplo didático de autenticação vulnerável a SQL Injection (concatenação) |
+| `examples/app_fixed.py` | Criado | Exemplo corrigido com consulta parametrizada e *hash* com *salt* (`PBKDF2-HMAC-SHA256`) |
 
 ---
 
-## 🔄 Mantenha o DIO Agent atualizado
+## 3. Exemplos de Código (Antes e Depois)
 
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
+### 3.1. Versão Vulnerável — `examples/app_vulnerable.py`
+Concatena diretamente as entradas `username` e `password` na string SQL, permitindo alteração da lógica da consulta (*SQL Injection*).
+
+```python
+import sqlite3
+
+
+def authenticate(db_path: str, username: str, password: str) -> bool:
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+
+    # Falha intencional: concatenação direta permite injeção de SQL.
+    query = (
+        "SELECT id FROM users WHERE username = '"
+        + username
+        + "' AND password = '"
+        + password
+        + "'"
+    )
+    cursor.execute(query)
+    row = cursor.fetchone()
+    conn.close()
+    return row is not None
+
+### 3.2. Versão Corrigida — `examples/app_fixed.py`
+Utiliza consulta parametrizada, separando código SQL de dados, e armazena/verifica senhas com hash e salt.
+
+import hashlib
+import sqlite3
+
+
+def _hash_password(password: str, salt: str) -> str:
+    return hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 100_000).hex()
+
+
+def authenticate(db_path: str, username: str, password: str) -> bool:
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+
+    # Mitigação: consulta parametrizada separa código SQL de dados.
+    cursor.execute(
+        "SELECT id, password_hash, salt FROM users WHERE username = ?",
+        (username,),
+    )
+    row = cursor.fetchone()
+    conn.close()
+
+    if not row:
+        return False
+
+    _, stored_hash, salt = row
+    return _hash_password(password, salt) == stored_hash
 
 ---
 
-## 🗂️ Estrutura do repositório
+## 4. Documentação da Execução
 
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
-├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
-└── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
-```
+### Cenário A — Análise de `examples/app_vulnerable.py`
+* **Prompt do usuário:** *"Analise `examples/app_vulnerable.py` como especialista em AppSec."*
+* **Resposta esperada do agente:**
+  1. **Triagem de contexto:** Pergunta se o código está em laboratório ou produção, se há exposição externa e se existem controles como WAF ou *rate limit*.
+  2. **Diagnóstico:** Aponta **SQL Injection** por concatenação de strings (`username` e `password`), associado em alto nível à técnica *Exploit Public-Facing Application* (`T1190`) do MITRE ATT&CK quando exposto em aplicação web.
+  3. **Classificação padronizada:**
+     - **Impacto:** Alto — pode permitir bypass de autenticação e leitura indevida de dados.
+     - **Probabilidade:** Alta — a falha está diretamente no fluxo de login sem sanitização ou parametrização.
+     - **Severidade:** Crítica — combinação de alto impacto com fácil exploração.
+  4. **Correção e validação:** Recomenda consulta parametrizada + *hash* de senha com *salt* (conforme `examples/app_fixed.py`) e nova varredura após a alteração.
 
----
-
-## 🤝 Contribua
-
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
+### Cenário B — Reanálise de `examples/app_fixed.py`
+* **Resultado esperado:** Confirma que o uso de *placeholders* (`?`) separa dados de instruções SQL, mitigando o vetor de SQL Injection no ponto analisado, e sugere boas práticas complementares (uso de `hmac.compare_digest` para comparação em tempo constante e limitação de tentativas de login).
 
 ---
 
-## 💬 Sobre este projeto
+## 5. Melhoria Escolhida
 
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
-
-Bons estudos, e vem com a gente. 🚀
+A melhoria aplicada foi a **padronização da saída de risco e o foco em revisão defensiva** (`Impacto`, `Probabilidade` e `Severidade` com justificativa curta + revisão de código antes da produção), facilitando comparar cenários de aplicação e infraestrutura de forma consistente.
